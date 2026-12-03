@@ -3065,6 +3065,15 @@ html body .eyebrow--bold,html .eyebrow.eyebrow--bold{font-weight:800!important;-
   .df-narr{padding-top:clamp(1.1rem,4vw,1.5rem)!important}
   .df-narr .wrap{margin-top:0!important;padding-top:0!important;transform:none!important}
 }
+
+/* ═══ Difference MOBILE ONLY: hero + narrative read as ONE continuous band; one blank line between lead paragraphs ═══ */
+@media(max-width:900px){
+  .df-narr{background-color:#9F5745!important;
+    background-image:linear-gradient(180deg,#9F5745 0%,#A25B4A 55%,#A86152 100%)!important;
+    margin-top:-1px!important;border-top:0!important;box-shadow:none!important}
+  .df-hero{border-bottom:0!important;box-shadow:none!important}
+  .df-narr .df-lead--em{margin-top:1.6em!important}
+}
 </style>
 </head>
 <body>
