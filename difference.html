@@ -3050,6 +3050,21 @@ html body .eyebrow--bold,html .eyebrow.eyebrow--bold{font-weight:800!important;-
   .df-h1 em{font-weight:800!important;margin-top:.28em!important}
   .df-mark{top:calc(50% + 24px)!important;width:clamp(260px,74vw,340px)!important;height:clamp(260px,74vw,340px)!important}
 }
+
+/* ═══ Difference MOBILE ONLY: balanced hero — headline + mark share the exact section centre, tighter gap below ═══ */
+@media(max-width:900px){
+  .df-hero{position:relative!important;display:flex!important;flex-direction:column!important;
+    justify-content:center!important;align-items:center!important;min-height:0!important;
+    padding:clamp(3.4rem,14vw,4rem) 0!important}
+  .df-hero>.wrap{position:static!important;width:100%!important;display:block!important;margin:0 auto!important}
+  .df-hero .df-kicker{position:absolute!important;top:clamp(1rem,4.4vw,1.4rem)!important;left:50%!important;
+    transform:translateX(-50%)!important;margin:0!important;white-space:nowrap!important}
+  .df-h1{margin:0 auto!important;transform:none!important}
+  .df-mark{top:50%!important;transform:translate(-50%,-50%)!important;
+    width:clamp(250px,70vw,320px)!important;height:clamp(250px,70vw,320px)!important}
+  .df-narr{padding-top:clamp(1.1rem,4vw,1.5rem)!important}
+  .df-narr .wrap{margin-top:0!important;padding-top:0!important;transform:none!important}
+}
 </style>
 </head>
 <body>
