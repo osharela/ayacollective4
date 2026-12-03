@@ -3079,7 +3079,7 @@ html body .eyebrow--bold,html .eyebrow.eyebrow--bold{font-weight:800!important;-
         <div style="margin-top:1.8rem;padding-top:1.2rem;border-top:1px solid rgba(42,36,28,.16)">
           <p class="small dc" style="line-height:1.9">
             <strong class="dc-label">Direct Contact:</strong>
-            <span class="em-fill" data-u="info" data-d="ayacollective.llc"></span><br>
+            <!--email_off--><a class="em-fill" href="mailto:info&#64;ayacollective.llc">info&#64;ayacollective.llc</a><!--/email_off--><br>
             <b>818 · 917 · 5807</b><br>
             <b>ayacollective.llc</b>
           </p>
@@ -3087,6 +3087,7 @@ html body .eyebrow--bold,html .eyebrow.eyebrow--bold{font-weight:800!important;-
       </div>
 
       <form class="form" id="inquiryForm" novalidate>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
         <div class="field">
           <label for="f-name">Name</label>
           <input id="f-name" name="name" type="text" autocomplete="name" required>
@@ -3125,7 +3126,7 @@ html body .eyebrow--bold,html .eyebrow.eyebrow--bold{font-weight:800!important;-
           <textarea id="f-msg" name="message" required></textarea>
         </div>
         <button class="btn btn--fill" type="submit">Send inquiry</button>
-        <p class="form-note" id="formNote">This opens your email client with the details filled in. Nothing is stored on this site.</p>
+        <p class="form-note" id="formNote"><!--email_off-->Your inquiry goes directly to info&#64;ayacollective.llc.<!--/email_off--></p>
       </form>
     </div>
   </div>
@@ -3194,27 +3195,57 @@ html body .eyebrow--bold,html .eyebrow.eyebrow--bold{font-weight:800!important;-
       <p>Whether you have a clear vision, a challenge to work through, or an opportunity you're ready to explore, we'd love to hear what you're thinking.</p>
     </div>
     <div class="btn-row" style="margin-top:0">
-      <a class="btn btn--light em-link" data-u="info" data-d="ayacollective.llc" data-subj="Inquiry — Aya Collective" href="#">Contact Us Now</a>
+      <!--email_off--><a class="btn btn--light em-link" data-u="info" data-d="ayacollective.llc" data-subj="Inquiry — Aya Collective" href="mailto:info&#64;ayacollective.llc?subject=Inquiry%20%E2%80%94%20Aya%20Collective">Contact Us Now</a><!--/email_off-->
     </div>
   </div>
 </section>
 
 <script>
+/* Inquiry form: delivers straight to info@ayacollective.llc via FormSubmit (no email app needed).
+   If the service is unreachable, it falls back to opening the visitor's email app. */
 (function(){
   var f=document.getElementById('inquiryForm');
   if(!f) return;
+  var TO='info'+String.fromCharCode(64)+'ayacollective.llc';
+  var note=document.getElementById('formNote');
+  var btn=f.querySelector('button[type="submit"],button:not([type]),input[type="submit"]');
+  var v=function(id){var el=document.getElementById(id);return el?el.value.trim():'';};
+  function mailtoFallback(body){
+    window.location.href='mailto:'+TO+'?subject='+encodeURIComponent('Inquiry — Aya Collective')+'&body='+encodeURIComponent(body);
+  }
   f.addEventListener('submit',function(e){
     e.preventDefault();
-    var v=function(id){var el=document.getElementById(id);return el?el.value.trim():'';};
     if(!v('f-name')||!v('f-email')||!v('f-msg')){
-      document.getElementById('formNote').textContent='Please add your name, email and a line about the situation.';
-      return;
+      note.textContent='Please add your name, email and a line about the situation.';return;
     }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v('f-email'))){
+      note.textContent='Please check your email address.';return;
+    }
+    var hp=f.querySelector('input[name="_honey"]'); if(hp&&hp.value){return;}
     var body='Name: '+v('f-name')+'\nOrganization: '+v('f-org')+'\nEmail: '+v('f-email')+
              '\nInterest: '+v('f-interest')+'\n\n'+v('f-msg');
-    window.location.href='mailto:info'+String.fromCharCode(64)+'ayacollective.llc?subject='+
-      encodeURIComponent('Inquiry — Aya Collective')+'&body='+encodeURIComponent(body);
-    document.getElementById('formNote').textContent='Opening your email client…';
+    if(btn){btn.disabled=true;}
+    note.textContent='Sending…';
+    fetch('https://formsubmit.co/ajax/'+TO,{
+      method:'POST',
+      headers:{'Content-Type':'application/json','Accept':'application/json'},
+      body:JSON.stringify({
+        _subject:'New inquiry — Aya Collective website',
+        _replyto:v('f-email'),
+        _template:'table',
+        Name:v('f-name'),Organization:v('f-org'),Email:v('f-email'),
+        Interest:v('f-interest'),Situation:v('f-msg')
+      })
+    }).then(function(r){return r.json().then(function(j){return {ok:r.ok,j:j};});})
+    .then(function(res){
+      if(res.ok && String(res.j.success)==='true'){
+        f.reset();
+        note.textContent='Thank you — your inquiry has been sent. We’ll be in touch shortly.';
+      } else { throw new Error('send failed'); }
+    }).catch(function(){
+      note.innerHTML='We couldn’t send that automatically. Opening your email app instead — or write to us directly at <a href="mailto:'+TO+'">'+TO+'</a>.';
+      mailtoFallback(body);
+    }).then(function(){ if(btn){btn.disabled=false;} });
   });
 })();
 </script>
@@ -3245,7 +3276,7 @@ html body .eyebrow--bold,html .eyebrow.eyebrow--bold{font-weight:800!important;-
       </div>
       <div>
         <h5>Who</h5>
-        <a class="em-link" data-u="info" data-d="ayacollective.llc" href="#"></a>
+        <!--email_off--><a class="em-link" data-u="info" data-d="ayacollective.llc" href="mailto:info&#64;ayacollective.llc">info&#64;ayacollective.llc</a><!--/email_off-->
         <a href="tel:+18189175807">818 · 917 · 5807</a>
         <a href="https://www.ayacollective.llc">ayacollective.llc</a>
       </div>
@@ -3286,7 +3317,7 @@ html body .eyebrow--bold,html .eyebrow.eyebrow--bold{font-weight:800!important;-
   }});
   document.querySelectorAll(".em-link").forEach(function(el){{
     var a=addr(el); if(!a){{return;}}
-    if(!el.textContent.trim()){{el.textContent=a;}}
+    if(!el.textContent.trim()||/protected/i.test(el.textContent)){{el.textContent=a;}}
     var s=el.getAttribute("data-subj");
     el.setAttribute("href","mailto:"+a+(s?"?subject="+encodeURIComponent(s):""));
   }});

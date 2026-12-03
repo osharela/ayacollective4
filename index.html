@@ -3250,7 +3250,7 @@ body .wall .tile:nth-child(5) img{max-height:80px!important;max-width:86%!import
     </div>
     <div class="btn-row" style="margin-top:0">
       <a class="btn btn--choc" href="connect.html">Contact Us</a>
-      <a class="btn btn--light em-link" data-u="info" data-d="ayacollective.llc" href="#">Send a note</a>
+      <!--email_off--><a class="btn btn--light em-link" data-u="info" data-d="ayacollective.llc" href="mailto:info&#64;ayacollective.llc">Send a note</a><!--/email_off-->
     </div>
   </div>
 </section>
@@ -3281,7 +3281,7 @@ body .wall .tile:nth-child(5) img{max-height:80px!important;max-width:86%!import
       </div>
       <div>
         <h5>Who</h5>
-        <a class="em-link" data-u="info" data-d="ayacollective.llc" href="#"></a>
+        <!--email_off--><a class="em-link" data-u="info" data-d="ayacollective.llc" href="mailto:info&#64;ayacollective.llc">info&#64;ayacollective.llc</a><!--/email_off-->
         <a href="tel:+18189175807">818 · 917 · 5807</a>
         <a href="https://www.ayacollective.llc">ayacollective.llc</a>
       </div>
@@ -3322,7 +3322,7 @@ body .wall .tile:nth-child(5) img{max-height:80px!important;max-width:86%!import
   }});
   document.querySelectorAll(".em-link").forEach(function(el){{
     var a=addr(el); if(!a){{return;}}
-    if(!el.textContent.trim()){{el.textContent=a;}}
+    if(!el.textContent.trim()||/protected/i.test(el.textContent)){{el.textContent=a;}}
     var s=el.getAttribute("data-subj");
     el.setAttribute("href","mailto:"+a+(s?"?subject="+encodeURIComponent(s):""));
   }});

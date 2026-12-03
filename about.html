@@ -3289,7 +3289,7 @@ html body .eyebrow--bold,html .eyebrow.eyebrow--bold{font-weight:800!important;-
       </div>
       <div>
         <h5>Who</h5>
-        <a class="em-link" data-u="info" data-d="ayacollective.llc" href="#"></a>
+        <!--email_off--><a class="em-link" data-u="info" data-d="ayacollective.llc" href="mailto:info&#64;ayacollective.llc">info&#64;ayacollective.llc</a><!--/email_off-->
         <a href="tel:+18189175807">818 · 917 · 5807</a>
         <a href="https://www.ayacollective.llc">ayacollective.llc</a>
       </div>
@@ -3330,7 +3330,7 @@ html body .eyebrow--bold,html .eyebrow.eyebrow--bold{font-weight:800!important;-
   }});
   document.querySelectorAll(".em-link").forEach(function(el){{
     var a=addr(el); if(!a){{return;}}
-    if(!el.textContent.trim()){{el.textContent=a;}}
+    if(!el.textContent.trim()||/protected/i.test(el.textContent)){{el.textContent=a;}}
     var s=el.getAttribute("data-subj");
     el.setAttribute("href","mailto:"+a+(s?"?subject="+encodeURIComponent(s):""));
   }});
