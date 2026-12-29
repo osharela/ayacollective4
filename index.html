@@ -3075,6 +3075,13 @@ body .wall .tile:nth-child(5) img{max-height:80px!important;max-width:86%!import
 .hero-meta--stack i{font-style:normal!important;white-space:nowrap}
 @media(max-width:760px){.hero .hero-sub.hero-sub--long{max-width:44ch!important}}
 @media(min-width:901px){.hero .tagline{letter-spacing:.13em!important;gap:.5rem!important;flex-wrap:nowrap!important;white-space:nowrap}}
+
+/* Home hero, website view only: italic one-line statement + one-line "Who We Work With" */
+@media(min-width:901px){
+  .hero .hero-lede.hero-lede--big{font-style:italic!important;font-size:clamp(1rem,1.86vw,1.6rem)!important;white-space:nowrap!important}
+  .hero .hero-meta.hero-meta--stack{overflow:visible!important}
+  .hero-meta--stack > div:last-child p{white-space:nowrap!important;font-size:clamp(.8rem,1.3vw,.92rem)!important}
+}
 </style>
 </head>
 <body>
@@ -3356,5 +3363,6 @@ body .wall .tile:nth-child(5) img{max-height:80px!important;max-width:86%!import
 
 
 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"4edd5f8ec12a48cfa682ab8261b80a79","spa":2}' crossorigin="anonymous"></script>
 </body>
 </html>
