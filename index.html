@@ -3090,6 +3090,15 @@ body .wall .tile:nth-child(5) img{max-height:80px!important;max-width:86%!import
     margin-inline:-10px!important;letter-spacing:.03em!important;font-size:clamp(7px,2.35vw,13px)!important}
 }
 @media(min-width:901px) and (max-width:1023px){.hero .tagline{font-size:.58rem!important;letter-spacing:.05em!important}}
+
+/* Home hero, mobile only: statement sits under the intro paragraph */
+@media(max-width:900px){
+  .hero .hero-copy{display:flex!important;flex-direction:column!important}
+  .hero .hero-copy > .hero-lede{order:1}
+  .hero .hero-copy > .btn-row{order:2}
+  .hero .hero-copy > .hero-meta{order:3}
+}
+@media(min-width:761px) and (max-width:900px){.hero .tagline{text-align:left!important;margin-inline:0!important}}
 </style>
 </head>
 <body>
