@@ -3082,6 +3082,14 @@ body .wall .tile:nth-child(5) img{max-height:80px!important;max-width:86%!import
   .hero .hero-meta.hero-meta--stack{overflow:visible!important}
   .hero-meta--stack > div:last-child p{white-space:nowrap!important;font-size:clamp(.8rem,1.3vw,.92rem)!important}
 }
+
+/* Home hero tagline: visible bullets; one line on mobile */
+.hero .tagline s{opacity:1!important;font-weight:700!important;text-decoration:none!important}
+@media(max-width:900px){
+  .hero .tagline{display:block!important;white-space:nowrap!important;text-align:center!important;
+    margin-inline:-10px!important;letter-spacing:.03em!important;font-size:clamp(7px,2.35vw,13px)!important}
+}
+@media(min-width:901px) and (max-width:1023px){.hero .tagline{font-size:.58rem!important;letter-spacing:.05em!important}}
 </style>
 </head>
 <body>
@@ -3109,7 +3117,7 @@ body .wall .tile:nth-child(5) img{max-height:80px!important;max-width:86%!import
       <div class="hero-copy">
         <p class="eyebrow">Aya Collective, LLC</p>
         <h1>Rooted in meaning,<br>designed for <em>impact.</em></h1>
-        <p class="tagline">Strategy <s>·</s> Creative Programs &amp; Ecosystems <s>·</s> Curated Experiences</p>
+        <p class="tagline">Strategy <s>•</s> Creative Programs &amp; Ecosystems <s>•</s> Curated Experiences</p>
         <p class="hero-lede hero-lede--big"><span>Designing Possibilities.</span> <span>Connecting Worlds.</span> <span>Creating Impact.</span></p>
         <p class="hero-sub hero-sub--long">Aya Collective helps businesses, organizations, and individuals turn ambitious ideas into tangible results. Combining strategic insight with operational leadership, we develop business strategies, strengthen organizations, advance creative initiatives, and deliver cultural experiences—from initial vision through execution.</p>
         <div class="btn-row">
